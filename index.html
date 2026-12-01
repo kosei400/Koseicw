@@ -487,8 +487,10 @@ function rampAt(t, P) {
   let { h, s, v } = state;
   if (t < 0) {
     const a = -t;
-    h = shiftHue(h, P.cool, P.shift * a);
-    s = s * (1 + P.bump * Math.sin(Math.PI * a) - 0.12 * a) * Math.pow(P.rich, a);
+    // Yellows (like the blonde reference) shade toward muted olive instead of swinging hard toward violet.
+    const yl = Math.exp(-Math.pow(hueDiff(60, h) / 28, 2));
+    h = shiftHue(h, P.cool, P.shift * a * (1 - .55 * yl));
+    s = s * (1 + P.bump * Math.sin(Math.PI * a) - 0.12 * a - .18 * yl * a) * Math.pow(P.rich, a);
     v = v * (1 - P.range * a);
   } else if (t > 0) {
     h = shiftHue(h, P.warm, P.shift * 0.8 * t);
@@ -520,13 +522,15 @@ function generate() {
     fromHSV(B.h + 210, accS, accV)
   ];
   // Glow: the saturated terminator band. Hue leans red (rose for skin), saturation pushed past the base.
-  const glowTarget = P.skin ? 8 : 345, glowAmt = 18 + P.shift * .45;
-  // Bounce: cool sky/environment light inside the shadow. Lighter than the core shadow, darker than the base.
+  // References: the glow only moves 8-15° in hue, gains saturation, and stays about as bright as the base so it lifts off the shadow.
+  const glowTarget = P.skin ? 8 : 345, glowAmt = 6 + P.shift * .2;
+  // Bounce: cool sky/environment light inside the shadow. Lighter than the core shadow, darker than the base,
+  // and close to grey: the references keep it around 5-15% saturation.
   const bV = B.v * (1 - P.range * .38);
-  let bounceRGB = hsv2rgb(shiftHue(B.h, 212, 40), .1 + B.s * .32, bV);
-  if (P.atmos > 0) bounceRGB = mix(bounceRGB, hsv2rgb(P.atmosHue, .45, bV), P.atmos * .6);
+  let bounceRGB = hsv2rgb(shiftHue(B.h, 212, 30), .04 + B.s * .14, bV);
+  if (P.atmos > 0) bounceRGB = mix(bounceRGB, hsv2rgb(P.atmosHue, .3, bV), P.atmos * .4);
   cur.effects = [
-    fromHSV(shiftHue(B.h, glowTarget, glowAmt), Math.min(.92, Math.max(B.s * 1.25, B.s + .16, .28)), B.v * (1 - P.range * .1)),
+    fromHSV(shiftHue(B.h, glowTarget, glowAmt), Math.min(.9, Math.max(B.s * 1.22, B.s + .12, .22)), B.v * (1 - P.range * .02) + (1 - B.v) * .08),
     fromRGB(bounceRGB)
   ];
   const base = cur.ramp[3].rgb;
