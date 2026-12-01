@@ -57,7 +57,7 @@ button{font:inherit;color:inherit}
   .col-left{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);max-height:calc(100vh - 40px - env(safe-area-inset-top,0px));overflow-y:auto;overflow-x:hidden;padding:2px 6px 8px 2px;scrollbar-width:thin}
 }
 @media (min-width:1040px){.layout{grid-template-columns:minmax(320px,370px) minmax(0,1fr);gap:52px}}
-.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}.o9{order:9}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}.o9{order:9}.o10{order:10}
 
 .label{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .label small{text-transform:none;letter-spacing:0;font-weight:500;font-size:12px;color:var(--faint)}
@@ -133,6 +133,28 @@ details.ft[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
 .tile .c{aspect-ratio:1.3;border-radius:13px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);transition:transform .15s}
 .tile:hover .c{transform:translateY(-1px)}
 .tile.sel .c{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
+
+/* Light effects */
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fxcard{display:flex;gap:12px;align-items:stretch;text-align:left;padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--surface);cursor:pointer;min-width:0;transition:border-color .15s,box-shadow .15s}
+.fxcard:hover{border-color:var(--faint)}
+.fxcard.sel{border-color:transparent;box-shadow:0 0 0 2px var(--fg)}
+.fxcard:focus-visible{outline:2px solid var(--pick);outline-offset:2px}
+.fxsw{width:60px;min-height:76px;flex:none;border-radius:11px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+.fxbody{display:flex;flex-direction:column;min-width:0;flex:1}
+.fxbody .n{font-weight:700;font-size:13.5px;line-height:1.25}
+.fxbody .h{font:11px var(--mono);color:var(--muted)}
+.fxbody .use{font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:5px}
+.fxctx{display:block;height:7px;border-radius:99px;margin-top:9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.fxwrap{container-type:inline-size}
+@media (max-width:520px){
+  .fxcard{flex-direction:column;gap:9px}
+  .fxsw{width:100%;min-height:0;height:58px}
+}
+@container (max-width:540px){
+  .fxcard{flex-direction:column;gap:9px}
+  .fxsw{width:100%;min-height:0;height:58px}
+}
 .tile .n{font-size:12.5px;font-weight:600;margin-top:8px;line-height:1.2}
 .tile .h{font:11px var(--mono);color:var(--muted)}
 
@@ -296,32 +318,37 @@ details.ft[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
       <section class="sec o4" aria-label="Preview">
         <div class="label">On a form <small>same color, two methods</small></div>
         <div class="preview">
-          <div class="pv" id="pvA"><canvas id="sphA"></canvas><b>Hue shifted</b><span>This ramp</span></div>
+          <div class="pv" id="pvA"><canvas id="sphA"></canvas><b>Hue shifted</b><span>Ramp, glow &amp; bounce</span></div>
           <div class="pv" id="pvB"><canvas id="sphB"></canvas><b>Black &amp; white</b><span>Plain mixing, no shift</span></div>
         </div>
       </section>
 
-      <section class="sec o5" aria-label="Variants">
+      <section class="sec o5" aria-label="Light effects">
+        <div class="label">Light effects <small>layer these on top</small></div>
+        <div class="fxwrap"><div class="fx" id="effects"></div></div>
+      </section>
+
+      <section class="sec o6" aria-label="Variants">
         <div class="label">Variants <small>darker, lighter, greyer…</small></div>
         <div class="tiles" id="variants"></div>
       </section>
 
-      <section class="sec o6" aria-label="Pairs">
+      <section class="sec o7" aria-label="Pairs">
         <div class="label">Pairs with <small>whites, greys, lines, accents</small></div>
         <div class="tiles" id="pairs"></div>
       </section>
 
-      <section class="sec o7" aria-label="Studies">
+      <section class="sec o8" aria-label="Studies">
         <div class="label">From your references <small>starting points</small></div>
         <div class="chips" id="studies"></div>
       </section>
 
-      <section class="sec o8" aria-label="Saved palettes">
+      <section class="sec o9" aria-label="Saved palettes">
         <div class="label">Palettes</div>
         <div class="procreate">
           <div class="pc-text">
             <b>Send to Procreate</b>
-            <span>Makes a palette file with all 19 colors: ramp, variants and pairs, one row each. In the share sheet, pick Procreate. If it isn't listed, choose Save to Files, then tap the file in the Files app.</span>
+            <span>Makes a palette file with all 21 colors in three rows: ramp with light effects, variants, pairs. In the share sheet, pick Procreate. If it isn't listed, choose Save to Files, then tap the file in the Files app.</span>
           </div>
           <div class="pc-btns">
             <button class="btn dark" id="procreateBtn" type="button">
@@ -338,16 +365,16 @@ details.ft[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
         <div class="saved" id="saved"></div>
       </section>
 
-      <hr class="divider o9">
+      <hr class="divider o10">
 
-      <section class="sec o9" aria-label="Color theory notes">
+      <section class="sec o10" aria-label="Color theory notes">
         <div class="label">Why it works</div>
         <div class="notes">
           <div class="note"><h3>Shift the hue, not just the brightness</h3><p>Adding black to darken makes colors muddy. In the reference art, shadows slide toward blue-violet and lights slide toward yellow. The dotted path on the wheel shows that slide.</p></div>
-          <div class="note"><h3>Saturation peaks at the turn</h3><p>The edge where light becomes shadow is the most saturated part of a form. Deep shadows drop a little saturation. Highlights drop a lot and fade toward a tinted white.</p></div>
+          <div class="note"><h3>Glow at the shadow edge</h3><p>Skin, hair and fabric let a little light in. It scatters and comes back out saturated right where light turns to shadow, which reads as a blush-like glow. That edge, the terminator, is the most saturated part of a form.</p></div>
+          <div class="note"><h3>Shadows get light back</h3><p>Shadows aren't lit by the main light, but the sky and nearby surfaces still bounce light into them. That lifts parts of the shadow into a cool grey-blue. Keep bounce light darker than anything in direct light.</p></div>
           <div class="note"><h3>Stay high-key for a soft look</h3><p>Pastel anime art keeps its darkest fills around 40 to 50 percent brightness and saves real darks for lines and pupils. Lower Contrast to compress the range.</p></div>
           <div class="note"><h3>Greys borrow the hue</h3><p>White shirts and silver hair get shaded with lavender, blue or pink greys. Use Greyer, Tinted white and Soft grey for these areas.</p></div>
-          <div class="note"><h3>Skin warms up in shadow</h3><p>Skin is the exception to cool shadows. Its shadows lean red and rose, and blush sits right at the turn. Switch Surface to Skin for this.</p></div>
           <div class="note"><h3>Keep the opposite small</h3><p>A red clip on blue hair or red eyes on silver hair pulls the eye because the opposite hue shows up in a small dose. Accent and the split colors are for those spots.</p></div>
         </div>
       </section>
@@ -418,6 +445,9 @@ const T = [-1, -2/3, -1/3, 0, 1/3, 2/3, 1];
 const RAMP = ['Deep', 'Shadow', 'Turn', 'Base', 'Lit', 'Light', 'Shine'];
 const VARS = ['Darker', 'Lighter', 'Greyer', 'Vivid', 'Warmer', 'Cooler'];
 const PAIRS = ['Tinted white', 'Soft grey', 'Line art', 'Accent', 'Split A', 'Split B'];
+const FX = ['Glow', 'Bounce light'];
+const FX_USE = ['On the shadow edge · Overlay 40–70%', 'Inside the shadow · Normal 20–40%'];
+const NAMES = { ramp: RAMP, variants: VARS, pairs: PAIRS, effects: FX };
 const PRESETS = {
   pastel: { shift: 28, range: .42, rich: 1.0, atmos: .10, atmosHue: 265, cool: 255, warm: 55 },
   glow:   { shift: 42, range: .50, rich: 1.15, atmos: .08, atmosHue: 45, cool: 205, warm: 50 },
@@ -445,7 +475,7 @@ try { const s = JSON.parse(localStorage.getItem('hss:v1')); if (s && typeof s.h 
 let saved = [];
 try { const s = JSON.parse(localStorage.getItem('hss:saved')); if (Array.isArray(s)) saved = s; } catch (e) {}
 let sel = ['ramp', 3];
-let cur = { ramp: [], variants: [], pairs: [], flat: [] };
+let cur = { ramp: [], variants: [], pairs: [], effects: [], flat: [] };
 
 function params() {
   return { shift: state.shift, range: state.range, rich: state.rich, atmos: state.atmos, atmosHue: state.atmosHue,
@@ -489,6 +519,16 @@ function generate() {
     fromHSV(B.h + 150, accS, accV),
     fromHSV(B.h + 210, accS, accV)
   ];
+  // Glow: the saturated terminator band. Hue leans red (rose for skin), saturation pushed past the base.
+  const glowTarget = P.skin ? 8 : 345, glowAmt = 18 + P.shift * .45;
+  // Bounce: cool sky/environment light inside the shadow. Lighter than the core shadow, darker than the base.
+  const bV = B.v * (1 - P.range * .38);
+  let bounceRGB = hsv2rgb(shiftHue(B.h, 212, 40), .1 + B.s * .32, bV);
+  if (P.atmos > 0) bounceRGB = mix(bounceRGB, hsv2rgb(P.atmosHue, .45, bV), P.atmos * .6);
+  cur.effects = [
+    fromHSV(shiftHue(B.h, glowTarget, glowAmt), Math.min(.92, Math.max(B.s * 1.25, B.s + .16, .28)), B.v * (1 - P.range * .1)),
+    fromRGB(bounceRGB)
+  ];
   const base = cur.ramp[3].rgb;
   cur.flat = T.map(t => fromRGB(t < 0 ? mix(base, [0, 0, 0], P.range * -t) : mix(base, [255, 255, 255], t * .92)));
 }
@@ -511,6 +551,10 @@ function tipFor(g, i) {
     `Pushed saturation. Use it in small doses for focal points like eyes, blush or rim light.`,
     `Hue nudged toward orange. Feels closer, sunlit and friendly.`,
     `Hue nudged toward blue. Feels further away, in shade or calmer.`
+  ][i];
+  if (g === 'effects') return [
+    `Terminator glow. Light scatters inside skin, hair and fabric and comes back out saturated where light turns to shadow. Paint a thin, soft band right on the shadow edge, on a clipping layer set to Overlay or Normal at 40–70%.`,
+    `Bounce light. Cool light from the sky and nearby surfaces lifts part of the shadow. Paint it inside the shadow near edges that face the ground or other objects, on a clipping layer at 20–40%. Keep it darker than the lit side.`
   ][i];
   return [
     `Use instead of pure white for clothes, sparkles and the paper tone.`,
@@ -539,6 +583,12 @@ function makeTiles(el, names, g) {
     el.appendChild(b);
   });
 }
+FX.forEach((n, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'fxcard'; b.dataset.g = 'effects'; b.dataset.i = i;
+  b.innerHTML = `<span class="fxsw"></span><span class="fxbody"><span class="n">${n}</span><span class="h"></span><span class="use">${FX_USE[i]}</span><span class="fxctx" aria-hidden="true"></span></span>`;
+  $('#effects').appendChild(b);
+});
 makeTiles($('#variants'), VARS, 'variants');
 makeTiles($('#pairs'), PAIRS, 'pairs');
 STUDIES.forEach((st, i) => {
@@ -623,7 +673,7 @@ if ('ResizeObserver' in window) new ResizeObserver(sizeWheel).observe(wbox); els
 /* ---------- spheres ---------- */
 const LV = (() => { const v = [-.5, -.62, .6], m = Math.hypot(...v); return v.map(x => x / m); })();
 const HV = (() => { const v = [LV[0], LV[1], LV[2] + 1], m = Math.hypot(...v); return v.map(x => x / m); })();
-function drawSphere(cv, stops) {
+function drawSphere(cv, stops, fx) {
   const css = cv.clientWidth; if (!css) return;
   const N = Math.round(css * dpr);
   if (cv.width !== N) cv.width = cv.height = N;
@@ -648,7 +698,11 @@ function drawSphere(cv, stops) {
     const dd = nx * LV[0] + ny * LV[1] + nz * LV[2];
     const t = dd >= .12 ? (dd - .12) / .88 * .72 : Math.max(-1, (dd - .12) / .7);
     let c = S(t);
-    if (dd < .12) c = mix(c, bounce, Math.pow(1 - nz, 2.2) * .5 * clamp((.12 - dd) * 3));
+    if (fx) {
+      if (dd < .12) c = mix(c, fx.bounce, Math.pow(1 - nz, 1.5) * clamp((.12 - dd) * 2.5) * clamp(.3 + ny * .9) * .85);
+      const gz = (dd - .07) / .13, gw = Math.exp(-gz * gz) * .42;
+      if (gw > .01) c = mix(c, fx.glow, gw);
+    } else if (dd < .12) c = mix(c, bounce, Math.pow(1 - nz, 2.2) * .5 * clamp((.12 - dd) * 3));
     const sp = Math.pow(Math.max(0, nx * HV[0] + ny * HV[1] + nz * HV[2]), 48);
     if (sp > .01) c = mix(c, shine, clamp(sp * 1.3));
     const k = (y * N + x) * 4;
@@ -671,7 +725,7 @@ function scheduleDraw() {
   if (raf) return;
   raf = requestAnimationFrame(() => {
     raf = 0; drawWheel(); drawOverlay();
-    drawSphere($('#sphA'), cur.ramp.map(c => c.rgb));
+    drawSphere($('#sphA'), cur.ramp.map(c => c.rgb), { glow: cur.effects[0].rgb, bounce: cur.effects[1].rgb });
     drawSphere($('#sphB'), cur.flat.map(c => c.rgb));
   });
 }
@@ -688,6 +742,19 @@ function render() {
     b.querySelector('.hx').textContent = c.hex.slice(1);
     b.classList.toggle('sel', sel[0] === 'ramp' && sel[1] === i);
     b.setAttribute('aria-label', `${RAMP[i]} ${c.hex}`);
+  });
+  const R_ = cur.ramp, E_ = cur.effects;
+  const fxCtx = [
+    `linear-gradient(90deg, ${R_[4].hex} 0 30%, ${R_[3].hex} 42%, ${E_[0].hex} 55%, ${R_[1].hex} 70% 100%)`,
+    `linear-gradient(90deg, ${R_[3].hex} 0 22%, ${R_[1].hex} 34%, ${R_[0].hex} 55%, ${E_[1].hex} 85% 100%)`
+  ];
+  document.querySelectorAll('#effects .fxcard').forEach((b, i) => {
+    const c = E_[i];
+    b.querySelector('.fxsw').style.background = c.hex;
+    b.querySelector('.h').textContent = c.hex;
+    b.querySelector('.fxctx').style.background = fxCtx[i];
+    b.classList.toggle('sel', sel[0] === 'effects' && sel[1] === i);
+    b.setAttribute('aria-label', `${FX[i]} ${c.hex}`);
   });
   for (const g of ['variants', 'pairs']) {
     document.querySelectorAll(`#${g} .tile`).forEach((b, i) => {
@@ -728,7 +795,7 @@ function render() {
 }
 function renderDetail() {
   const [g, i] = sel, c = cur[g][i], base = cur.ramp[3];
-  const name = (g === 'ramp' ? RAMP : g === 'variants' ? VARS : PAIRS)[i];
+  const name = NAMES[g][i];
   const shownH = c.s < .02 ? state.h : c.h;
   $('#dchip').style.background = c.hex;
   $('#dname').textContent = name;
@@ -818,7 +885,7 @@ $('#saveBtn').addEventListener('click', () => {
 });
 $('#copyAll').addEventListener('click', () => {
   const line = (n, arr, names) => `${n}: ` + arr.map((c, i) => `${names[i]} ${c.hex}`).join(', ');
-  copy([line('Ramp', cur.ramp, RAMP), line('Variants', cur.variants, VARS), line('Pairs', cur.pairs, PAIRS)].join('\n'), 'all hex codes');
+  copy([line('Ramp', cur.ramp, RAMP), line('Light effects', cur.effects, FX), line('Variants', cur.variants, VARS), line('Pairs', cur.pairs, PAIRS)].join('\n'), 'all hex codes');
 });
 
 /* ---------- swatch card ---------- */
@@ -832,15 +899,22 @@ async function makeCard() {
   x.fillStyle = inkC; x.font = `700 34px ${F}`; x.fillText('Kosei Color Wheel', 60, 78);
   x.fillStyle = sub; x.font = `500 20px ${M}`;
   x.fillText(`base ${cur.ramp[3].hex} · ${state.preset}${state.skin ? ' · skin' : ''} · shift ${Math.round(state.shift)}°`, 60, 112);
-  const seg = 1080 / 7;
-  x.save(); rr(x, 60, 150, 1080, 220, 26); x.clip();
+  const seg = 770 / 7;
+  x.save(); rr(x, 60, 150, 770, 220, 26); x.clip();
   cur.ramp.forEach((col, i) => { x.fillStyle = col.hex; x.fillRect(60 + i * seg - .5, 150, seg + 1, 220); });
   x.restore();
   x.textAlign = 'center';
   cur.ramp.forEach((col, i) => {
     const cx = 60 + seg * i + seg / 2;
-    x.fillStyle = inkC; x.font = `700 20px ${F}`; x.fillText(RAMP[i], cx, 404);
-    x.fillStyle = sub; x.font = `500 17px ${M}`; x.fillText(col.hex, cx, 430);
+    x.fillStyle = inkC; x.font = `700 19px ${F}`; x.fillText(RAMP[i], cx, 404);
+    x.fillStyle = sub; x.font = `500 15px ${M}`; x.fillText(col.hex, cx, 430);
+  });
+  cur.effects.forEach((col, i) => {
+    const xx = 870 + i * 145;
+    rr(x, xx, 150, 125, 220, 22); x.fillStyle = col.hex; x.fill();
+    x.strokeStyle = 'rgba(0,0,0,.07)'; x.lineWidth = 2; x.stroke();
+    x.fillStyle = inkC; x.font = `700 19px ${F}`; x.fillText(i ? 'Bounce' : 'Glow', xx + 62.5, 404);
+    x.fillStyle = sub; x.font = `500 15px ${M}`; x.fillText(col.hex, xx + 62.5, 430);
   });
   x.textAlign = 'left';
   const row = (arr, names, y, title) => {
@@ -902,7 +976,7 @@ function swatchesFile() {
   const sw = c => ({ hue: r4((c.s < .02 ? state.h : c.h) / 360), saturation: r4(c.s), brightness: r4(c.v), alpha: 1, colorSpace: 0 });
   const row = arr => [...arr.map(sw), ...Array(10 - arr.length).fill(null)];
   const name = `Kosei ${cur.ramp[3].hex}`;
-  const json = JSON.stringify([{ name, swatches: [...row(cur.ramp), ...row(cur.variants), ...row(cur.pairs)] }]);
+  const json = JSON.stringify([{ name, swatches: [...row([...cur.ramp, ...cur.effects]), ...row(cur.variants), ...row(cur.pairs)] }]);
   const blob = zipStore([{ name: 'Swatches.json', data: new TextEncoder().encode(json) }]);
   return new File([blob], `Kosei ${cur.ramp[3].hex.slice(1)}.swatches`, { type: 'application/octet-stream' });
 }
