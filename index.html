@@ -523,14 +523,15 @@ function generate() {
   ];
   // Glow: the saturated terminator band. Hue leans red (rose for skin), saturation pushed past the base.
   // References: the glow only moves 8-15° in hue, gains saturation, and stays about as bright as the base so it lifts off the shadow.
-  const glowTarget = P.skin ? 8 : 345, glowAmt = 6 + P.shift * .2;
+  const glowTarget = P.skin ? 8 : 345, glowAmt = 3 + P.shift * .18;
   // Bounce: cool sky/environment light inside the shadow. Lighter than the core shadow, darker than the base,
   // and close to grey: the references keep it around 5-15% saturation.
-  const bV = B.v * (1 - P.range * .38);
-  let bounceRGB = hsv2rgb(shiftHue(B.h, 212, 30), .04 + B.s * .14, bV);
+  // Tuned with Kosei: 46 points less saturated and 12 points darker than the base, but never below the core shadow.
+  const bV = Math.max(B.v - .12, B.v * (1 - P.range * .5));
+  let bounceRGB = hsv2rgb(shiftHue(B.h, 212, 30), Math.max(.03, B.s - .46), bV);
   if (P.atmos > 0) bounceRGB = mix(bounceRGB, hsv2rgb(P.atmosHue, .3, bV), P.atmos * .4);
   cur.effects = [
-    fromHSV(shiftHue(B.h, glowTarget, glowAmt), Math.min(.9, Math.max(B.s * 1.22, B.s + .12, .22)), B.v * (1 - P.range * .02) + (1 - B.v) * .08),
+    fromHSV(shiftHue(B.h, glowTarget, glowAmt), Math.min(.92, Math.max(B.s * 1.22, B.s + .12, .22) + .02), B.v * (1 - P.range * .02) + (1 - B.v) * .08),
     fromRGB(bounceRGB)
   ];
   const base = cur.ramp[3].rgb;
